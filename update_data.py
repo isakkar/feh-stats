@@ -2,9 +2,11 @@ import requests
 from bs4 import BeautifulSoup
 import pandas as pd
 import copy
+import streamlit as st
 
 
 # --- Fetch the data ---
+@st.cache_data(ttl=86400, show_spinner="Fetching data...")
 def get_clean_data():
     """
     Fetches raw data, processes it, and returns a clean DataFrame.
