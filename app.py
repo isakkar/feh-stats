@@ -131,7 +131,7 @@ fig_alt_per_book = px.bar(main_alt_num_book_df, x='Book', y='Count', color='Alt 
              labels={'Count': 'Number of Heroes', 'Alt Num': 'X-th alt'}) # Updated labels to be more descriptive
 fig_alt_per_book.update_layout(xaxis_title='Book', yaxis_title='Number of Heroes')
 fig_alt_per_book.update_xaxes(dtick=1) # Display all integer ticks
-cont_5.plotly_chart(fig_alt_per_book)
+cont_5.plotly_chart(fig_alt_per_book, height=480)
 cont_5_2 = cont_5.container(border=True, width="content")
 cont_5_2.write("Statistics of Alt Number  \nfor each book")
 cont_5_2.dataframe(stats_df, width="content", hide_index=True)
@@ -154,9 +154,9 @@ stats_df_seasonal = seasonal_df.groupby('Book')['Alt Num'].agg(
 # Create graph
 fig_alt_per_book_seasonal = px.bar(
     main_alt_num_book_df_seasonal, 
-    x='Book', 
-    y='Count', 
-    color='Alt Num', 
+    x='Book',
+    y='Count',
+    color='Alt Num',
     barmode='group',
     title="Number of Heroes' X-th Alt by Book (Seasonals only)",
     labels={'Count': 'Number of Seasonal Heroes', 'Alt Num': 'X-th alt'},
@@ -164,9 +164,40 @@ fig_alt_per_book_seasonal = px.bar(
 )
 fig_alt_per_book_seasonal.update_layout(xaxis_title='Book', yaxis_title='Number of Heroes')
 fig_alt_per_book_seasonal.update_xaxes(dtick=1) # Display all integer ticks
-cont_6.plotly_chart(fig_alt_per_book_seasonal)
+cont_6.plotly_chart(fig_alt_per_book_seasonal, height=480)
 cont_6_2 = cont_6.container(border=True, width="content")
 cont_6_2.write("Statistics of Alt Number  \nfor each book")
 cont_6_2.dataframe(stats_df_seasonal, width="content", hide_index=True)
 
-# st.plotly_chart(fig, config = {'scrollZoom': False})
+# --- Non-seasonal filter ---
+cont_7 = st.container(border=True, horizontal=True)
+
+# Filter to remove seasonals
+nonseasonal_df = df_FEH[df_FEH['Rarities'].apply(lambda x: 'Special' not in x if isinstance(x, list) else False)]
+main_alt_num_book_count_nonseasonal = nonseasonal_df.groupby('Book')['Alt Num'].value_counts() # Count
+main_alt_num_book_df_nonseasonal = main_alt_num_book_count_nonseasonal.reset_index(name='Count')
+main_alt_num_book_df_nonseasonal['Alt Num'] = main_alt_num_book_df_nonseasonal['Alt Num'].astype(str)
+fix_order = sorted(main_alt_num_book_df_nonseasonal['Alt Num'].unique(), key=float) # Fix order
+# Get mean/median
+stats_df_nonseasonal = nonseasonal_df.groupby('Book')['Alt Num'].agg(
+    Mean='mean',
+    Median='median'
+).reset_index()
+
+# Create graph
+fig_alt_per_book_nonseasonal = px.bar(
+    main_alt_num_book_df_nonseasonal, 
+    x='Book',
+    y='Count',
+    color='Alt Num',
+    barmode='group',
+    title="Number of Heroes' X-th Alt by Book (Excluding Seasonals)",
+    labels={'Count': 'Number of Heroes', 'Alt Num': 'X-th alt'},
+    category_orders={'Alt Num': fix_order}
+)
+fig_alt_per_book_nonseasonal.update_layout(xaxis_title='Book', yaxis_title='Number of Heroes')
+fig_alt_per_book_nonseasonal.update_xaxes(dtick=1) # Display all integer ticks
+cont_7.plotly_chart(fig_alt_per_book_nonseasonal, height=480)
+cont_7_2 = cont_7.container(border=True, width="content")
+cont_7_2.write("Statistics of Alt Number  \nfor each book")
+cont_7_2.dataframe(stats_df_nonseasonal, width="content", hide_index=True)

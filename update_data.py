@@ -156,8 +156,8 @@ def get_clean_data():
     # Convert "Marth" to Lucina
     df_FEH.loc[(df_FEH['Name'] == 'Marth') & (df_FEH['Title'] == 'Awakening'), 'Name'] = 'Lucina'
 
-    # Specify avatar genders
-    df_av = df_FEH[df_FEH['Name'].isin(['Kris','Robin','Corrin','Byleth','Alear','Shez'])].copy(deep=True)
+    # Specify avatar genders (& age)
+    df_av = df_FEH[df_FEH['Name'].isin(['Kris','Robin','Corrin','Byleth','Alear','Shez','Tiki'])].copy(deep=True)
 
     # Kris
     df_av.loc[df_av.Hero.str.contains('Unsung') & df_av.Hero.str.contains('Kris'), 'Name'] = "F!Kris"
@@ -173,7 +173,7 @@ def get_clean_data():
     df_av.loc[df_av['Hero'].str.contains(regex_pattern, case=False) & df_av.Hero.str.contains('Corrin'), 'Name'] = "M!Corrin"
     df_av.loc[~df_av.Name.str.contains('M!', case=False, na=False) & df_av.Hero.str.contains('Corrin', case=False, na=False), 'Name'] = "F!Corrin"
     # Byleth
-    search_strings = ['Proven Professor',"Fell Star's Duo",'The Fódlan Light','Sublime Light','Vengeance Vessel']
+    search_strings = ['Proven Professor',"Fell Star's Duo",'The Fódlan Light','Sublime Light','Vengeance Vessel','Cheer Power']
     regex_pattern = '|'.join(search_strings)
     df_av.loc[df_av['Hero'].str.contains(regex_pattern, case=False) & df_av.Hero.str.contains('Byleth'), 'Name'] = "F!Byleth"
     df_av.loc[~df_av.Name.str.contains('F!', case=False, na=False) & df_av.Hero.str.contains('Byleth', case=False, na=False), 'Name'] = "M!Byleth"
@@ -187,6 +187,11 @@ def get_clean_data():
     regex_pattern = '|'.join(search_strings)
     df_av.loc[df_av['Hero'].str.contains(regex_pattern, case=False) & df_av.Hero.str.contains('Shez'), 'Name'] = "M!Shez"
     df_av.loc[~df_av.Name.str.contains('M!', case=False, na=False) & df_av.Hero.str.contains('Shez', case=False, na=False), 'Name'] = "F!Shez"
+    # Tiki
+    search_strings = ["Naga's Voice",'Summering Scion','Fated Divinity', 'Bridal Reflections','Everlasting Voice']
+    regex_pattern = '|'.join(search_strings)
+    df_av.loc[df_av['Hero'].str.contains(regex_pattern, case=False) & df_av.Hero.str.contains('Tiki'), 'Name'] = "A!Tiki"
+    df_av.loc[~df_av.Name.str.contains('F!', case=False, na=False) & df_av.Hero.str.contains('Tiki', case=False, na=False), 'Name'] = "Y!Tiki"
     df_FEH.update(df_av[['Name']])
 
     # Column for alt number
