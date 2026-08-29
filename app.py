@@ -203,3 +203,27 @@ cont_7.plotly_chart(fig_alt_per_book_nonseasonal, height=480)
 cont_7_2 = cont_7.container(border=True, width="content")
 cont_7_2.write("Statistics of Alt Number  \nfor each book")
 cont_7_2.dataframe(stats_df_nonseasonal, width="content", hide_index=True)
+
+
+
+# --- Backpacks title ---
+cont_8 = st.container(border=True, horizontal=True)
+# cont_8.dataframe(df_FEH)
+
+back_df = df_FEH[df_FEH['Rarities'].apply(lambda x: 'Emblem' not in x if isinstance(x, list) else False)]
+back_df = back_df[~back_df['Title 2'].isna()]
+back_titles_book_count = back_df.groupby('Book')['Title 2'].value_counts()
+# Graph of game representation per book
+back_titles_book_df = back_titles_book_count.reset_index(name='Count')
+back_titles_book_df['Title 2'] = pd.Categorical(back_titles_book_df['Title 2'], categories=custom_title_order, ordered=True)
+# Create a grouped bar chart with custom colors
+fig_back_heroes_per_book = px.bar(back_titles_book_df, x='Book', y='Count', color='Title 2', barmode='group',
+             title='Number of Backpack Heroes per Title by Book',
+             labels={'Count': 'Number of Heroes', 'Title': 'Game Title', 'Title 2': 'Backpack Title'},
+             color_discrete_map=custom_color_map,
+             category_orders={'Title 2': custom_title_order},
+             range_y=[0, 4])
+
+fig_back_heroes_per_book.update_layout(xaxis_title='Book', yaxis_title='Number of Heroes')
+fig_back_heroes_per_book.update_xaxes(dtick=1) # Display all integer ticks
+cont_8.plotly_chart(fig_back_heroes_per_book)

@@ -188,10 +188,10 @@ def get_clean_data():
     df_av.loc[df_av['Hero'].str.contains(regex_pattern, case=False) & df_av.Hero.str.contains('Shez'), 'Name'] = "M!Shez"
     df_av.loc[~df_av.Name.str.contains('M!', case=False, na=False) & df_av.Hero.str.contains('Shez', case=False, na=False), 'Name'] = "F!Shez"
     # Tiki
-    search_strings = ["Naga's Voice",'Summering Scion','Fated Divinity', 'Bridal Reflections','Everlasting Voice']
-    regex_pattern = '|'.join(search_strings)
+    search_strings = ["Naga's Voice","Summering Scion","Fated Divinity", "Bridal Reflections","Everlasting Voice"]
+    regex_pattern = "|".join(search_strings)
     df_av.loc[df_av['Hero'].str.contains(regex_pattern, case=False) & df_av.Hero.str.contains('Tiki'), 'Name'] = "A!Tiki"
-    df_av.loc[~df_av.Name.str.contains('F!', case=False, na=False) & df_av.Hero.str.contains('Tiki', case=False, na=False), 'Name'] = "Y!Tiki"
+    df_av.loc[~df_av.Name.str.contains('A!', case=False, na=False) & df_av.Hero.str.contains('Tiki', case=False, na=False), 'Name'] = "Y!Tiki"
     df_FEH.update(df_av[['Name']])
 
     # Column for alt number
