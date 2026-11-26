@@ -62,6 +62,8 @@ custom_title_order = [
     'Fates',
     'Three Houses',
     'Engage',
+    "Fortune's Weave",
+    'Shadows',
     'Tokyo Mirage Sessions ♯FE Encore',
 ]
 # Convert 'Title' column to categorical type with custom order
@@ -69,6 +71,8 @@ main_titles_year_df['Title'] = pd.Categorical(main_titles_year_df['Title'], cate
 # Define a color map for specific titles
 custom_color_map = {
     'Heroes': 'red',
+    "Fortune's Weave": 'darkgreen',
+    'Shadows': 'black',
     'Engage': 'orange',
     'Three Houses': 'green',
     'Fates': 'blue',
@@ -135,7 +139,7 @@ fig_alt_per_book.update_layout(xaxis_title='Book', yaxis_title='Number of Heroes
 fig_alt_per_book.update_xaxes(dtick=1) # Display all integer ticks
 cont_5.plotly_chart(fig_alt_per_book, height=480)
 cont_5_2 = cont_5.container(border=True, width="content")
-cont_5_2.write("Statistics of Alt Number  \nfor each book")
+cont_5_2.write("Statistics of Alt Number  \nFor Each Book")
 cont_5_2.dataframe(stats_df, width="content", hide_index=True)
 
 # --- Seasonal filter ---
@@ -168,7 +172,7 @@ fig_alt_per_book_seasonal.update_layout(xaxis_title='Book', yaxis_title='Number 
 fig_alt_per_book_seasonal.update_xaxes(dtick=1) # Display all integer ticks
 cont_6.plotly_chart(fig_alt_per_book_seasonal, height=480)
 cont_6_2 = cont_6.container(border=True, width="content")
-cont_6_2.write("Statistics of Alt Number  \nfor each book")
+cont_6_2.write("Statistics of Alt Number  \nFor Each Book")
 cont_6_2.dataframe(stats_df_seasonal, width="content", hide_index=True)
 
 # --- Non-seasonal filter ---
@@ -201,7 +205,7 @@ fig_alt_per_book_nonseasonal.update_layout(xaxis_title='Book', yaxis_title='Numb
 fig_alt_per_book_nonseasonal.update_xaxes(dtick=1) # Display all integer ticks
 cont_7.plotly_chart(fig_alt_per_book_nonseasonal, height=480)
 cont_7_2 = cont_7.container(border=True, width="content")
-cont_7_2.write("Statistics of Alt Number  \nfor each book")
+cont_7_2.write("Statistics of Alt Number  \nFor Each Book")
 cont_7_2.dataframe(stats_df_nonseasonal, width="content", hide_index=True)
 
 
