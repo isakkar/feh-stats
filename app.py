@@ -67,6 +67,7 @@ custom_title_order = [
     'Tokyo Mirage Sessions ♯FE Encore',
 ]
 # Convert 'Title' column to categorical type with custom order
+main_titles_year_df = main_titles_year_df[main_titles_year_df['Title'].isin(custom_title_order)]
 main_titles_year_df['Title'] = pd.Categorical(main_titles_year_df['Title'], categories=custom_title_order, ordered=True)
 # Define a color map for specific titles
 custom_color_map = {
@@ -93,6 +94,7 @@ fig_heroes_per_title = px.bar(main_titles_year_df, x='Year', y='Count', color='T
              title='Number of Heroes per Title by Year',
              labels={'Count': 'Number of Heroes', 'Title': 'Game Title'},
              color_discrete_map=custom_color_map,
+             height=530,
              category_orders={'Title': custom_title_order})
 fig_heroes_per_title.update_layout(xaxis_title='Release Year', yaxis_title='Number of Heroes')
 cont_3.plotly_chart(fig_heroes_per_title)
@@ -103,6 +105,7 @@ cont_4 = st.container(border=True)
 main_titles_book_count = df_FEH.groupby('Book')['Title'].value_counts()
 # Graph of game representation per book
 main_titles_book_df = main_titles_book_count.reset_index(name='Count')
+main_titles_book_df = main_titles_book_df[main_titles_book_df['Title'].isin(custom_title_order)]
 main_titles_book_df['Title'] = pd.Categorical(main_titles_book_df['Title'], categories=custom_title_order, ordered=True)
 # Create a grouped bar chart with custom colors
 fig_heroes_per_book = px.bar(main_titles_book_df, x='Book', y='Count', color='Title', barmode='group',
