@@ -37,7 +37,7 @@ cont_2 = st.container(border=True)
 
 main_titles_count = df_FEH['Title'].value_counts()
 fig_titles = px.bar(main_titles_count, x=main_titles_count.index, y=main_titles_count.values,
-                    labels={'y': 'Number of heroes'}, title='Number of Heroes per Title')
+                    labels={'y': 'Number of heroes', 'x': 'Title'}, title='Number of Heroes per Title')
 cont_2.plotly_chart(fig_titles)
 
 # --- Heroes per title by year ---
@@ -109,6 +109,7 @@ fig_heroes_per_book = px.bar(main_titles_book_df, x='Book', y='Count', color='Ti
              title='Number of Heroes per Title by Book',
              labels={'Count': 'Number of Heroes', 'Title': 'Game Title'},
              color_discrete_map=custom_color_map,
+             height=530,
              category_orders={'Title': custom_title_order})
 
 fig_heroes_per_book.update_layout(xaxis_title='Book', yaxis_title='Number of Heroes')
