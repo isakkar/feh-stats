@@ -223,6 +223,7 @@ back_df = back_df[~back_df['Title 2'].isna()]
 back_titles_book_count = back_df.groupby('Book')['Title 2'].value_counts()
 # Graph of game representation per book
 back_titles_book_df = back_titles_book_count.reset_index(name='Count')
+back_titles_book_df = back_titles_book_df[back_titles_book_df['Title 2'].isin(custom_title_order)]
 back_titles_book_df['Title 2'] = pd.Categorical(back_titles_book_df['Title 2'], categories=custom_title_order, ordered=True)
 # Create a grouped bar chart with custom colors
 fig_back_heroes_per_book = px.bar(back_titles_book_df, x='Book', y='Count', color='Title 2', barmode='group',

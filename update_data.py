@@ -79,17 +79,30 @@ def get_clean_data():
     df_FEH = df.copy()
 
     # Add new column for secondary title
-    df_FEH.rename(columns = {"Entry": "Title"}, inplace = True)
+    df_FEH.drop('Entry', axis=1, inplace=True)
+    df_FEH.insert(3, "Title", pd.NA)
     df_FEH.insert(4, "Title 2", pd.NA)
 
     # Split titles
-    titles = df_FEH['Title'].apply(lambda s: s.split('\n'))
+    titles = df_FEH['Appears in'].apply(lambda s: s.split('\n'))
     titles_df = titles.apply(pd.Series)
     titles_df.rename(columns = {0: "Title", 1: "Title 2"}, inplace = True)
 
     # Put titles in df
     df_FEH['Title'] = titles_df['Title']
     df_FEH['Title 2'] = titles_df['Title 2']
+
+    # Remove extra words
+    df_FEH['Title'] = df_FEH['Title'].apply(lambda s: s.replace('Fire Emblem: ','').replace('Fire Emblem ','').replace('Fire Emblem',''))
+    df_FEH['Title 2'] = df_FEH['Title 2'].apply(lambda s: s.replace('Fire Emblem: ','').replace('Fire Emblem ','').replace('Fire Emblem','') if isinstance(s, str) else s) #  Don't apply to NaN values
+
+    # Merge & fix titles
+    df_FEH['Title'] = df_FEH['Title'].replace(["Mystery of the Emblem","New Mystery of the Emblem","Shadow Dragon and the Blade of Light"], 'Shadow Dragon / (New) Mystery')
+    df_FEH['Title 2'] = df_FEH['Title 2'].replace(["Mystery of the Emblem","New Mystery of the Emblem","Shadow Dragon and the Blade of Light"], 'Shadow Dragon / (New) Mystery')
+    df_FEH['Title'] = df_FEH['Title'].replace('Echoes: Shadows of Valentia', 'Echoes')
+    df_FEH['Title 2'] = df_FEH['Title 2'].replace('Echoes: Shadows of Valentia', 'Echoes')
+    df_FEH['Title'] = df_FEH['Title'].replace('Warriors: Three Hopes', 'Three Houses')
+    df_FEH['Title 2'] = df_FEH['Title 2'].replace('Warriors: Three Hopes', 'Three Houses')
 
     # Get unit name
     def get_first_word(s):
