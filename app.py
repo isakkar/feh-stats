@@ -135,12 +135,44 @@ stats_df = df_FEH.groupby('Book')['Alt Num'].agg(
     Median='median'
 ).reset_index()
 
+# Sample enough colors from the Viridis sequential colormap to cover all unique 'Alt Num' values
+alt_num_categories = sorted(main_alt_num_book_df['Alt Num'].unique(), key=int)
+num_colors = len(alt_num_categories)
+discrete_gradient_colors = px.colors.sample_colorscale(
+    px.colors.sequential.Plasma,
+    [n / (num_colors - 1) for n in range(num_colors)]
+)
+
 # Create a grouped bar chart with custom colors
 fig_alt_per_book = px.bar(main_alt_num_book_df, x='Book', y='Count', color='Alt Num', barmode='group',
              title="Number of Heroes' X-th Alt by Book",
-             labels={'Count': 'Number of Heroes', 'Alt Num': 'X-th alt'}) # Updated labels to be more descriptive
+             labels={'Count': 'Number of Heroes', 'Alt Num': 'X-th alt'},
+             color_discrete_sequence=discrete_gradient_colors) # Apply gradient per book
 fig_alt_per_book.update_layout(xaxis_title='Book', yaxis_title='Number of Heroes')
 fig_alt_per_book.update_xaxes(dtick=1) # Display all integer ticks
+fig_alt_per_book.update_layout(
+    updatemenus=[
+        {
+            'type': 'buttons',
+            'direction': 'down',
+            'showactive': True,
+            'x': 1.0,  # Button position on X-axis
+            'y': 1.15, # Button position on Y-axis (above the plot)
+            'buttons': [
+                {
+                    'label': 'Zoom to Last Book',
+                    'method': 'relayout',
+                    'args': [
+                        {
+                            'xaxis.range': [9.6, 10.4], # X range
+                            'yaxis.range': [0, 35]      # Y range
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+)
 cont_5.plotly_chart(fig_alt_per_book, height=480)
 cont_5_2 = cont_5.container(border=True, width="content")
 cont_5_2.write("Statistics of Alt Number  \nFor Each Book")
@@ -170,10 +202,34 @@ fig_alt_per_book_seasonal = px.bar(
     barmode='group',
     title="Number of Heroes' X-th Alt by Book (Seasonals Only)",
     labels={'Count': 'Number of Seasonal Heroes', 'Alt Num': 'X-th alt'},
-    category_orders={'Alt Num': fix_order}  # Applies the correct order
+    category_orders={'Alt Num': fix_order},  # Applies the correct order
+    color_discrete_sequence=discrete_gradient_colors
 )
 fig_alt_per_book_seasonal.update_layout(xaxis_title='Book', yaxis_title='Number of Heroes')
 fig_alt_per_book_seasonal.update_xaxes(dtick=1) # Display all integer ticks
+fig_alt_per_book_seasonal.update_layout(
+    updatemenus=[
+        {
+            'type': 'buttons',
+            'direction': 'down',
+            'showactive': True,
+            'x': 1.0,  # Button position on X-axis
+            'y': 1.15, # Button position on Y-axis (above the plot)
+            'buttons': [
+                {
+                    'label': 'Zoom to Last Book',
+                    'method': 'relayout',
+                    'args': [
+                        {
+                            'xaxis.range': [9.6, 10.4], # X range
+                            'yaxis.range': [0, 10]      # Y range
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+)
 cont_6.plotly_chart(fig_alt_per_book_seasonal, height=480)
 cont_6_2 = cont_6.container(border=True, width="content")
 cont_6_2.write("Statistics of Alt Number  \nFor Each Book")
@@ -203,10 +259,34 @@ fig_alt_per_book_nonseasonal = px.bar(
     barmode='group',
     title="Number of Heroes' X-th Alt by Book (Excluding Seasonals)",
     labels={'Count': 'Number of Heroes', 'Alt Num': 'X-th alt'},
-    category_orders={'Alt Num': fix_order}
+    category_orders={'Alt Num': fix_order},
+    color_discrete_sequence=discrete_gradient_colors
 )
 fig_alt_per_book_nonseasonal.update_layout(xaxis_title='Book', yaxis_title='Number of Heroes')
 fig_alt_per_book_nonseasonal.update_xaxes(dtick=1) # Display all integer ticks
+fig_alt_per_book_nonseasonal.update_layout(
+    updatemenus=[
+        {
+            'type': 'buttons',
+            'direction': 'down',
+            'showactive': True,
+            'x': 1.0,  # Button position on X-axis
+            'y': 1.15, # Button position on Y-axis (above the plot)
+            'buttons': [
+                {
+                    'label': 'Zoom to Last Book',
+                    'method': 'relayout',
+                    'args': [
+                        {
+                            'xaxis.range': [9.6, 10.4], # X range
+                            'yaxis.range': [0, 28]      # Y range
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+)
 cont_7.plotly_chart(fig_alt_per_book_nonseasonal, height=480)
 cont_7_2 = cont_7.container(border=True, width="content")
 cont_7_2.write("Statistics of Alt Number  \nFor Each Book")
