@@ -193,6 +193,18 @@ stats_df_seasonal = seasonal_df.groupby('Book')['Alt Num'].agg(
     Median='median'
 ).reset_index()
 
+# Full category list
+full_alt_categories = sorted(main_alt_num_book_df['Alt Num'].unique(), key=int)
+all_books = sorted(main_alt_num_book_df['Book'].unique())
+color_map = dict(zip(full_alt_categories, discrete_gradient_colors)) # New color map
+
+# Update data with missing values
+main_alt_num_book_df_seasonal = (
+    main_alt_num_book_df_seasonal.set_index(['Book', 'Alt Num'])
+    .reindex(pd.MultiIndex.from_product([all_books, full_alt_categories],names=['Book', 'Alt Num']),fill_value=0)
+    .reset_index()
+)
+
 # Create graph
 fig_alt_per_book_seasonal = px.bar(
     main_alt_num_book_df_seasonal, 
@@ -202,34 +214,28 @@ fig_alt_per_book_seasonal = px.bar(
     barmode='group',
     title="Number of Heroes' X-th Alt by Book (Seasonals Only)",
     labels={'Count': 'Number of Seasonal Heroes', 'Alt Num': 'X-th alt'},
-    category_orders={'Alt Num': fix_order},  # Applies the correct order
-    color_discrete_sequence=discrete_gradient_colors
+    category_orders={'Alt Num': full_alt_categories},  # Applies the correct order
+    color_discrete_map=color_map
 )
 fig_alt_per_book_seasonal.update_layout(xaxis_title='Book', yaxis_title='Number of Heroes')
 fig_alt_per_book_seasonal.update_xaxes(dtick=1) # Display all integer ticks
-fig_alt_per_book_seasonal.update_layout(
-    updatemenus=[
-        {
-            'type': 'buttons',
-            'direction': 'down',
-            'showactive': True,
-            'x': 1.0,  # Button position on X-axis
-            'y': 1.15, # Button position on Y-axis (above the plot)
-            'buttons': [
-                {
-                    'label': 'Zoom to Last Book',
-                    'method': 'relayout',
-                    'args': [
-                        {
-                            'xaxis.range': [9.6, 10.4], # X range
-                            'yaxis.range': [0, 10]      # Y range
-                        }
-                    ]
-                }
-            ]
-        }
-    ]
-)
+fig_alt_per_book_seasonal.update_layout(updatemenus=[{
+    'type': 'buttons',
+    'direction': 'down',
+    'showactive': True,
+    'x': 1.0,  # Button position on X-axis
+    'y': 1.15, # Button position on Y-axis (above the plot)
+    'buttons': [{
+        'label': 'Zoom to Last Book',
+        'method': 'relayout',
+        'args': [
+            {
+                'xaxis.range': [9.6, 10.4], # X range
+                'yaxis.range': [0, 10]      # Y range
+            }
+        ]
+    }]
+}])
 cont_6.plotly_chart(fig_alt_per_book_seasonal, height=480)
 cont_6_2 = cont_6.container(border=True, width="content")
 cont_6_2.write("Statistics of Alt Number  \nFor Each Book")
@@ -250,6 +256,13 @@ stats_df_nonseasonal = nonseasonal_df.groupby('Book')['Alt Num'].agg(
     Median='median'
 ).reset_index()
 
+# Update data with missing values
+main_alt_num_book_df_nonseasonal = (
+    main_alt_num_book_df_nonseasonal.set_index(['Book', 'Alt Num'])
+    .reindex(pd.MultiIndex.from_product([all_books, full_alt_categories],names=['Book', 'Alt Num']),fill_value=0)
+    .reset_index()
+)
+
 # Create graph
 fig_alt_per_book_nonseasonal = px.bar(
     main_alt_num_book_df_nonseasonal, 
@@ -259,34 +272,28 @@ fig_alt_per_book_nonseasonal = px.bar(
     barmode='group',
     title="Number of Heroes' X-th Alt by Book (Excluding Seasonals)",
     labels={'Count': 'Number of Heroes', 'Alt Num': 'X-th alt'},
-    category_orders={'Alt Num': fix_order},
-    color_discrete_sequence=discrete_gradient_colors
+    category_orders={'Alt Num': full_alt_categories},
+    color_discrete_map=color_map
 )
 fig_alt_per_book_nonseasonal.update_layout(xaxis_title='Book', yaxis_title='Number of Heroes')
 fig_alt_per_book_nonseasonal.update_xaxes(dtick=1) # Display all integer ticks
-fig_alt_per_book_nonseasonal.update_layout(
-    updatemenus=[
-        {
-            'type': 'buttons',
-            'direction': 'down',
-            'showactive': True,
-            'x': 1.0,  # Button position on X-axis
-            'y': 1.15, # Button position on Y-axis (above the plot)
-            'buttons': [
-                {
-                    'label': 'Zoom to Last Book',
-                    'method': 'relayout',
-                    'args': [
-                        {
-                            'xaxis.range': [9.6, 10.4], # X range
-                            'yaxis.range': [0, 28]      # Y range
-                        }
-                    ]
-                }
-            ]
-        }
-    ]
-)
+fig_alt_per_book_nonseasonal.update_layout(updatemenus=[{
+    'type': 'buttons',
+    'direction': 'down',
+    'showactive': True,
+    'x': 1.0,  # Button position on X-axis
+    'y': 1.15, # Button position on Y-axis (above the plot)
+    'buttons': [{
+        'label': 'Zoom to Last Book',
+        'method': 'relayout',
+        'args': [
+            {
+                'xaxis.range': [9.6, 10.4], # X range
+                'yaxis.range': [0, 28]      # Y range
+            }
+        ]
+    }]
+}])
 cont_7.plotly_chart(fig_alt_per_book_nonseasonal, height=480)
 cont_7_2 = cont_7.container(border=True, width="content")
 cont_7_2.write("Statistics of Alt Number  \nFor Each Book")
